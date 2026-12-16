@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  MAHE / MANIPAL UNIVERSITY — Landing page (single page)
+  ----------------------------------------------------------------------------
+  HOW TO EDIT THIS FILE
+  • Every section is wrapped in a big comment banner (e.g. "TOP UTILITY BAR").
+  • Lines marked "EDIT:" are the parts you will most likely want to change
+    (text, links, images, numbers).
+  • Images use a placeholder service URL. To use your own photo, replace the
+    whole `src="..."` value with e.g. src="assets/my-photo.jpg"
+    (put your file inside the "assets" folder next to this file).
+  • The three files of this site: index.html (content) · styles.css (look)
+    · script.js (behaviour). Official logo lives at assets/logo.png.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <!-- Character set + responsive scaling (leave as-is) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- EDIT: browser tab title -->
+  <title>Manipal University Jaipur | Admissions 2026</title>
+
+  <!-- EDIT: text shown by Google / search engines (keep under ~160 characters) -->
+  <meta name="description" content="Explore undergraduate, postgraduate and online programs at Manipal University Jaipur. Admissions open 2026." />
+
+  <!-- Fonts — theme: clean contemporary academic lettering.
+       EDIT: to change fonts, swap the family names in the URL below AND in
+       styles.css (--font-head / --font-body). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Site stylesheet (all colours / sizes / layout live here) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     TOP UTILITY BAR
+     Thin dark strip above the header: announcement + small links.
+     ============================================================ -->
+<div class="topbar">
+  <div class="container topbar__inner">
+
+    <!-- EDIT: the announcement line on the left -->
+    <p class="topbar__note">🎓 Admissions Open 2026 &mdash; Apply online to Manipal University Jaipur</p>
+
+    <!-- EDIT: the small links on the right. href="#" = placeholder link -->
+    <nav class="topbar__links" aria-label="Utility">
+      <a href="#campuses">Campuses</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="topbar__login">Student Login</a>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     HEADER / NAVBAR  (sticky — stays at top when you scroll)
+     ============================================================ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+
+    <!-- LOGO — image file is assets/logo.png.
+         EDIT: to change the logo, replace assets/logo.png with your file.
+         The header logo height is set in styles.css → .brand__logo (52px). -->
+    <a href="#" class="brand" aria-label="Manipal University Jaipur — Centre for Continuing Education">
+      <img class="brand__logo" src="assets/logo.png"
+           alt="Manipal University Jaipur — Centre for Continuing Education" />
+    </a>
+
+    <!-- EDIT: main navigation. Each href="#xxx" jumps to the section with that id
+         (e.g. href="#courses" → <section id="courses">). -->
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#courses">Online Courses</a>
+      <a href="#campuses">Campuses</a>
+    </nav>
+
+    <div class="header__actions">
+
+      <!-- Search button — opens the search panel below (logic in script.js) -->
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+
+      <!-- EDIT: header call-to-action button (text + href) -->
+      <button type="button" class="btn btn--primary header__cta" data-action="apply">Apply Now</button>
+
+      <!-- Hamburger button — only visible on mobile (logic in script.js) -->
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Drop-down global search panel (mirrors maheplus "Search by Course or Institute") -->
+  <div class="searchpanel" id="searchPanel" hidden>
+    <div class="container searchpanel__inner">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <!-- EDIT: placeholder text of the search box -->
+      <input type="search" id="globalSearch" placeholder="Search by course or institute…" aria-label="Search by course or institute" />
+      <button class="icon-btn" id="searchClose" aria-label="Close search">&times;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================
+     HERO  (the big banner at the top)
+     ============================================================ -->
+<section class="hero">
+
+  <!--
+    IMAGE (hero background)
+    Recommended size: 1920 × 640 px (desktop). The image is cropped to fill,
+    so keep the main subject centred. EDIT: replace assets/hero.jpg with your
+    own image, e.g. src="assets/my-campus.jpg" (or an online URL).
+  -->
+  <img class="hero__bg"
+       src="assets/hero.jpg"
+       alt="Manipal University Jaipur campus" loading="eager" />
+
+  <!-- Colour overlay on top of the image (so white text stays readable).
+       EDIT: colour/opacity in styles.css → .hero__scrim -->
+  <div class="hero__scrim"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content" data-reveal>
+
+      <!-- EDIT: small badge above the headline -->
+      <span class="pill">University in Jaipur &middot; Est. 2011</span>
+
+      <!-- EDIT: main headline. The <span> part is highlighted in a different colour
+           (change the colour in styles.css → .hero__title span). -->
+      <h1 class="hero__title">Learn. Rise. <span>Lead</span></h1>
+
+      <!-- EDIT: sub-headline paragraph -->
+      <p class="hero__sub">
+        Discover 100+ programs across engineering, management, architecture,
+        design, sciences, law, pharmacy and allied health sciences.
+      </p>
+
+      <!-- Hero search box (search behaviour is set up in script.js) -->
+      <form class="hero__search" id="heroSearch" role="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <!-- EDIT: placeholder text -->
+        <input type="search" placeholder="Search by course or institute…" aria-label="Search by course or institute" />
+        <button type="submit" class="btn btn--primary">Search</button>
+      </form>
+
+      <!--
+        EDIT: the four statistics.
+        • data-count = the number the counter animates up to (digits only, no "+").
+        • The visible label goes inside <span>.
+        To add a stat, copy one <li> line.
+      -->
+      <ul class="hero__stats">
+        <li><strong data-count="100">0</strong><span>Programs</span></li>
+        <li><strong data-count="4">0</strong><span>Academic Faculties</span></li>
+        <li><strong data-count="30">0</strong><span>Schools &amp; Departments</span></li>
+        <li><strong data-count="100">0</strong><span>Global Collaborations</span></li>
+      </ul>
+
+    </div>
+  </div>
+
+  <!--
+    LEFT-ALIGNED PERSON IMAGE (counsellor / mentor photo)
+    Transparent PNG that stands on the left edge of the banner.
+    EDIT: replace assets/person.png with your own cut-out (keep a
+    transparent background). Size/offset live in styles.css → .hero__person
+    (height: 95% controls how tall she is; left: controls how far she
+    sits from the left edge).
+  -->
+  <img class="hero__person" src="assets/person.png"
+       alt="Manipal University Jaipur admissions counsellor" loading="lazy" />
+</section>
+
+<!-- ============================================================
+     ASSOCIATIONS / ACCREDITATION STRIP
+     Auto-scrolling logo rail (mirrors Jaro "Our Associations").
+     ============================================================ -->
+<section class="assoc">
+  <div class="container">
+
+    <!-- EDIT: label above the logos -->
+    <p class="assoc__label">Accredited &amp; Ranked By</p>
+
+    <div class="marquee" aria-label="Accreditation bodies">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span class="assoc__logo">NAAC A+</span>
+          <span class="assoc__logo">UGC Recognised</span>
+          <span class="assoc__logo">NIRF Ranked</span>
+          <span class="assoc__logo">AICTE Approved</span>
+          <span class="assoc__logo">BCI Recognised</span>
+          <span class="assoc__logo">PCI Approved</span>
+          <span class="assoc__logo">CoA Approved</span>
+          <span class="assoc__logo">QS I-Gauge</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="assoc__logo">NAAC A+</span>
+          <span class="assoc__logo">UGC Recognised</span>
+          <span class="assoc__logo">NIRF Ranked</span>
+          <span class="assoc__logo">AICTE Approved</span>
+          <span class="assoc__logo">BCI Recognised</span>
+          <span class="assoc__logo">PCI Approved</span>
+          <span class="assoc__logo">CoA Approved</span>
+          <span class="assoc__logo">QS I-Gauge</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ONLINE COURSES GRID  (mirrors Jaro "Industry-Relevant Freemium Courses")
+     ============================================================ -->
+<section class="section" id="courses">
+  <div class="container">
+
+    <!-- EDIT: heading text -->
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Industry-Relevant Online Courses</p>
+      <h2 class="section__title">Upskill with credit-bearing certifications</h2>
+      <p class="section__lead">Short, expert-led courses from Manipal University Jaipur — start anytime.</p>
+    </div>
+
+    <div class="course-grid" id="courseGrid">
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-01-retail.jpg" alt="AI and Business Intelligence in Digital Retail Management" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>AI &amp; Business Intelligence in Digital Retail Management</h3>
+          <p>Learn how AI and business intelligence can improve digital retail decisions.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Jagriti Singh</li><li><span class="dot dot--cat"></span>Business</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-02-accounting.jpg" alt="AI Enabled Cost and Management Accounting" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>AI-Enabled Cost and Management Accounting for Business Decision-Making</h3>
+          <p>Apply AI-enabled accounting techniques to practical business decisions.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Asha Mumtaj Sharma</li><li><span class="dot dot--cat"></span>Accounting</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-03-global.jpg" alt="AI Powered Global Business" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>AI-Powered Global Business</h3>
+          <p>Explore the use of AI in global business strategy and operations.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Shilpi Chakravarty</li><li><span class="dot dot--cat"></span>Global Business</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-04-growth.jpg" alt="AI and Digital Growth Strategies" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>AI and Digital Growth Strategies for New Age Entrepreneurs</h3>
+          <p>Build data-informed growth strategies for a new-age entrepreneurial venture.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. D Pushpa Gowri</li><li><span class="dot dot--cat"></span>Entrepreneurship</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-05-startup-finance.jpg" alt="Foundations of Entrepreneurial Finance" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>Fueling Your Startup: Foundations of Entrepreneurial Finance</h3>
+          <p>Understand startup finance, funding options and financial foundations.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Mreedul Goyal</li><li><span class="dot dot--cat"></span>Startup Finance</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-06-digital-marketing.jpg" alt="Digital Marketing for Entrepreneurs" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>From Idea to Impact: Digital Marketing for Entrepreneurs</h3>
+          <p>Turn a business idea into measurable impact through digital marketing.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. (CS) Arpita Agarwal</li><li><span class="dot dot--cat"></span>Marketing</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-07-forecasting.jpg" alt="Startup Finance Guide" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>From Forecast to Funding: A Startup Finance Guide</h3>
+          <p>Move from financial forecasting to funding readiness for your startup.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Vertika Goswami</li><li><span class="dot dot--cat"></span>Finance</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-08-data-warehouse.jpg" alt="AI in Data Warehousing and Data Mining" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>AI in Data Warehousing &amp; Data Mining</h3>
+          <p>Learn the fundamentals of data warehousing, mining and AI-led insights.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Vaibhav Panwar</li><li><span class="dot dot--cat"></span>Data Science</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-09-data-structures.jpg" alt="Basics of Data Structures using C Plus Plus" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>Basics of Data Structures and using C++</h3>
+          <p>Build a strong foundation in data structures using C++.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Priyanka Mathur</li><li><span class="dot dot--cat"></span>Computer Science</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-10-financial-literacy.jpg" alt="Financial Literacy and Money Management" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>वित्तीय साक्षरता और धन प्रबंधन (Financial Literacy and Money Management)</h3>
+          <p>Develop practical skills for budgeting, saving and money management.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Pooja Jain</li><li><span class="dot dot--cat"></span>Financial Literacy</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-11-ai-learning.jpg" alt="AI Tools for Everyday Learning and Work" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>AI Tools for Everyday Learning and Work (அறிவல் மற்றும் வேலைக்கான AI கருவிகள்)</h3>
+          <p>Use practical AI tools to support everyday learning and work.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Aruna K</li><li><span class="dot dot--cat"></span>Artificial Intelligence</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-12-micro-marketing.jpg" alt="Micro Content Marketing" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>Micro-Content Marketing: LinkedIn, WhatsApp &amp; Instagram</h3>
+          <p>Create effective micro-content for professional and social platforms.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Supernova Chakraborty</li><li><span class="dot dot--cat"></span>Digital Marketing</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-13-html.jpg" alt="Business HTML Programming" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>व्यवसाय हेतु HTML प्रोग्रामिंग: वेब डिजाइन एवं डिजिटल रियलिटी</h3>
+          <p>Learn HTML and web design for business websites and digital applications.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Ankit Dhamija</li><li><span class="dot dot--cat"></span>Web Development</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-14-career.jpg" alt="Professional Skills for Career Readiness" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>Professional Skills for Career Readiness</h3>
+          <p>Strengthen the professional skills needed for career readiness and growth.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Neelu Jain</li><li><span class="dot dot--cat"></span>Career Development</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-15-creator.jpg" alt="The Creator Economy" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>The Creator Economy: Building Your Personal Brand as a Media Influencer</h3>
+          <p>Build a personal brand and establish an effective media influencer presence.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Gunjan Sharma</li><li><span class="dot dot--cat"></span>Creator Economy</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-16-negotiation.jpg" alt="Conflict to Collaboration" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>Conflict to Collaboration: Mastering Workplace Negotiation</h3>
+          <p>Turn workplace conflict into productive collaboration through negotiation skills.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Rimjhim Jha</li><li><span class="dot dot--cat"></span>Workplace Skills</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-17-consumer.jpg" alt="Behavioural Economics of Digital Consumerism" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>Behavioural Economics of Digital Consumerism</h3>
+          <p>Understand how behavioural economics shapes digital consumer choices.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. Akanksha Choudhary</li><li><span class="dot dot--cat"></span>Consumer Behaviour</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+      <article class="ccard" data-reveal>
+        <div class="ccard__media">
+          <img src="assets/course-18-financial-wellbeing.jpg" alt="Financial Wellbeing and Purposeful Living" loading="lazy" />
+          <span class="ccard__badge">MOOC</span>
+        </div>
+        <div class="ccard__body">
+          <h3>Wealth and Wisdom-Financial Wellbeing and Purposeful Living in the Digital Age</h3>
+          <p>Explore financial wellbeing and purposeful living in an increasingly digital world.</p>
+          <ul class="ccard__meta"><li><span class="dot dot--time"></span>Dr. (CA) Shaifali Nathur</li><li><span class="dot dot--cat"></span>Financial Wellbeing</li></ul>
+          <a href="#" class="btn btn--ghost btn--block">Register Now</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- EDIT: bottom "view all" button (text + href) -->
+    <div class="center" data-reveal>
+      <a href="#" class="btn btn--primary btn--lg">View all courses</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY / STATS  (dark band with animated numbers)
+     ============================================================ -->
+<section class="section section--dark" id="why">
+  <div class="container">
+
+    <!-- EDIT: heading text -->
+    <div class="section__head" data-reveal>
+      <p class="eyebrow eyebrow--light">The Vision that Drives Us</p>
+      <h2 class="section__title">Education for a changing world</h2>
+    </div>
+
+    <!-- EDIT: each stat. data-count = number to count up to (digits only);
+         the visible label goes inside <span>. -->
+    <div class="why-grid">
+      <div class="stat" data-reveal><strong data-count="15">0</strong><span>Years since establishment</span></div>
+      <div class="stat" data-reveal><strong data-count="4">0</strong><span>Academic faculties</span></div>
+      <div class="stat" data-reveal><strong data-count="100">0</strong><span>Programs</span></div>
+      <div class="stat" data-reveal><strong data-count="100">0</strong><span>Global collaborations</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRESENCE / CAMPUSES  (mirrors Jaro "Our Presence")
+     ============================================================ -->
+<section class="section section--tint" id="campuses">
+  <div class="container presence">
+
+    <div class="presence__text" data-reveal>
+      <!-- EDIT: heading + paragraph -->
+      <p class="eyebrow">Our Campus</p>
+      <h2 class="section__title">A world-class campus in Jaipur</h2>
+      <p class="section__lead">Learn in a modern, multidisciplinary campus on the Jaipur-Ajmer Expressway, Rajasthan.</p>
+
+      <!-- EDIT: campus name tags (copy a <span> to add more) -->
+      <div class="campus-tags">
+        <span>Science &amp; Technology</span><span>Management &amp; Commerce</span>
+        <span>Architecture &amp; Design</span><span>Law</span><span>Pharmacy</span><span>Allied Health Sciences</span>
+      </div>
+
+      <!-- EDIT: button text + href -->
+      <a href="#apply" class="btn btn--primary btn--lg">Find your campus</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     APPLY CTA  (orange/red banner near the bottom)
+     ============================================================ -->
+<section class="apply" id="apply">
+  <div class="container apply__inner" data-reveal>
+    <div>
+      <!-- EDIT: heading + paragraph -->
+      <h2>Ready to take the next step?</h2>
+      <p>Start your application for the 2026 intake in a few simple steps.</p>
+    </div>
+    <!-- EDIT: the two buttons -->
+    <div class="apply__actions">
+      <button type="button" class="btn btn--light btn--lg" data-action="apply">Apply Now</button>
+      <a href="#courses" class="btn btn--outline-light btn--lg">Explore courses</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="registration-modal" id="registrationModal" aria-labelledby="registrationTitle">
+  <div class="registration-modal__head">
+    <div>
+      <p class="eyebrow">Admissions 2026</p>
+      <h2 class="section__title" id="registrationTitle">Register for a course</h2>
+    </div>
+    <button type="button" class="registration-modal__close" id="registrationClose" aria-label="Close registration form">&times;</button>
+  </div>
+
+  <form class="registration-form" id="registrationForm">
+    <input type="hidden" id="registrationCourse" name="course" />
+    <label>
+      Full name
+      <input type="text" name="name" autocomplete="name" placeholder="Enter your full name" required />
+    </label>
+    <label>
+      Email address
+      <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+    </label>
+    <label>
+      Phone number
+      <input type="tel" name="phone" autocomplete="tel" placeholder="+91 XXXXX XXXXX" required />
+    </label>
+    <label>
+      Course
+      <select name="courseChoice" id="registrationCourseChoice" required>
+        <option value="">Choose a course</option>
+        <option>AI &amp; Business Intelligence in Digital Retail Management</option>
+        <option>AI-Enabled Cost and Management Accounting for Business Decision-Making</option>
+        <option>AI-Powered Global Business</option>
+        <option>AI and Digital Growth Strategies for New Age Entrepreneurs</option>
+        <option>Fueling Your Startup: Foundations of Entrepreneurial Finance</option>
+        <option>From Idea to Impact: Digital Marketing for Entrepreneurs</option>
+        <option>From Forecast to Funding: A Startup Finance Guide</option>
+        <option>AI in Data Warehousing &amp; Data Mining</option>
+        <option>Basics of Data Structures and using C++</option>
+        <option>Financial Literacy and Money Management</option>
+        <option>AI Tools for Everyday Learning and Work</option>
+        <option>Micro-Content Marketing: LinkedIn, WhatsApp &amp; Instagram</option>
+        <option>HTML Programming for Business</option>
+        <option>Professional Skills for Career Readiness</option>
+        <option>The Creator Economy: Building Your Personal Brand as a Media Influencer</option>
+        <option>Conflict to Collaboration: Mastering Workplace Negotiation</option>
+        <option>Behavioural Economics of Digital Consumerism</option>
+        <option>Wealth and Wisdom-Financial Wellbeing and Purposeful Living in the Digital Age</option>
+      </select>
+    </label>
+    <label class="registration-form__full">
+      Message <span>(optional)</span>
+      <textarea name="message" rows="3" placeholder="Tell us what you would like to know"></textarea>
+    </label>
+    <button type="submit" class="btn btn--primary btn--block registration-form__full">Submit registration</button>
+  </form>
+
+  <div class="registration-success" id="registrationSuccess" hidden>
+    <div class="registration-success__icon">✓</div>
+    <h3>Registration submitted</h3>
+    <p>Thank you! Your details have been saved successfully.</p>
+    <button type="button" class="btn btn--primary" id="registrationDone">Done</button>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" id="contact">
+  <div class="container footer__grid">
+
+    <!-- Footer column 1: logo + blurb + social -->
+    <div class="footer__brand">
+      <!-- LOGO on a light plate so it stays readable on the dark footer.
+           EDIT: replace assets/logo.png with your file. -->
+      <img class="footer__logo" src="assets/logo.png"
+           alt="Manipal University Jaipur — Centre for Continuing Education" />
+
+      <!-- EDIT: short blurb about the institution -->
+      <p>Manipal University Jaipur is a multidisciplinary university established in 2011, offering programs across technology, management, sciences, design, law and health sciences.</p>
+
+      <!-- EDIT: social links. Replace href="#" with your real profile URLs.
+           The visible letter (f / x / in / li) is a placeholder icon. -->
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="X">x</a>
+        <a href="#" aria-label="Instagram">in</a>
+        <a href="#" aria-label="LinkedIn">li</a>
+      </div>
+    </div>
+
+    <!-- Footer column 2 — EDIT: heading + links -->
+    <div class="footer__col">
+      <h4>Explore</h4>
+      <a href="#courses">Online Courses</a>
+      <a href="#campuses">Campuses</a>
+    </div>
+
+    <!-- Footer column 3 — EDIT: heading + links -->
+    <div class="footer__col">
+      <h4>Admissions</h4>
+      <button type="button" class="footer__apply" data-action="apply">Apply Now</button>
+      <a href="#">Scholarships</a>
+      <a href="#">Eligibility</a>
+    </div>
+
+    <!-- Footer column 4 — EDIT: contact details (update href as well as text) -->
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a href="tel:+911413999100">+91 141 3999100</a>
+      <a href="mailto:admissions@jaipur.manipal.edu">admissions@jaipur.manipal.edu</a>
+      <span>Dehmi Kalan, Jaipur-Ajmer Expressway, Jaipur, Rajasthan 303007</span>
+    </div>
+
+    <!-- Footer column 5: newsletter signup (form is decorative for now) -->
+    <div class="footer__col footer__news">
+      <h4>Stay updated</h4>
+      <p>Get admission alerts and program updates.</p>
+      <!-- To make this actually submit, remove onsubmit="return false;" and
+           add action="YOUR-ENDPOINT" method="post". -->
+      <form class="subscribe" onsubmit="return false;">
+        <input type="email" placeholder="Email address" aria-label="Email address" />
+        <button class="btn btn--primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar: copyright + legal links -->
+  <div class="container footer__bottom">
+    <!-- EDIT: copyright text -->
+    <p>© 2026 Manipal University Jaipur. All rights reserved.</p>
+    <!-- EDIT: legal links -->
+    <nav>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookies Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Floating "back to top" button (shown after scrolling; logic in script.js) -->
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- Site behaviour: menu, search, tabs, carousels, counters (see script.js) -->
+<script src="script.js"></script>
+</body>
+</html>
