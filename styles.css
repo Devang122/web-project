@@ -219,7 +219,7 @@ input, button { font-size: 1rem; }
 .section__lead { max-width: 620px; font-size: 1.03rem; }  /* intro paragraph under a title */
 .section__head { margin-bottom: 46px; }                   /* space under a section header */
 .section__head--row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; } /* title left + link right */
-.pill {                      /* glassy small pill (e.g. hero badge "Admissions Open 2026") */
+.pill {                      /* glassy small pill (e.g. hero badge "Admissions Open 2027") */
   display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
   color: #fff; padding: 7px 16px; border-radius: 999px; font-size: .78rem; font-weight: 700;
   letter-spacing: .04em; margin-bottom: 18px; backdrop-filter: blur(6px);
